@@ -7,7 +7,7 @@
  "max_followers_per_red": 20,
  "max_onevisit_batch": 20,
  "max_sweep_waves": 5,
- "note": "Tunable numbers for the Quora feed scan. Edit these values to change scan behavior — the scan job reads this file fresh on every run, so changes apply to the next run with nothing to restart. Do NOT edit the cron .md file directly: it is a read-only copy and changes there have no effect. Block cap: max_blocks_per_scan=50, two-tier — 25 blocks WITH follower sweeps (group1_sweep_cap), then 25 assess-and-block with NO follower sweeps and NO new waves (group2_nosweep_cap); after 50 total blocks the scan purges any remaining queued profiles and closes. block_cap_suspended=false means the cap is in force; set true to suspend it. assessment_only_mode=false: full mode is the default — assess, follower-sweep Reds, block, and report spam/CSAM Reds after blocking; assessment-only only on explicit instruction.",
+ "note": "Tunable numbers for the Quora feed scan. Edit these values to change scan behavior \u2014 the scan job reads this file fresh on every run, so changes apply to the next run with nothing to restart. Do NOT edit the cron .md file directly: it is a read-only copy and changes there have no effect. Block cap: max_blocks_per_scan=50, two-tier \u2014 25 blocks WITH follower sweeps (group1_sweep_cap), then 25 assess-and-block with NO follower sweeps and NO new waves (group2_nosweep_cap); after 50 total blocks the scan purges any remaining queued profiles and closes. block_cap_suspended=false means the cap is in force; set true to suspend it. assessment_only_mode=false: full mode is the default \u2014 assess, follower-sweep Reds, block, and report spam/CSAM Reds after blocking; assessment-only only on explicit instruction. Assessment-only option (Brett, 2026-12-12): the 20:00 prompt offers full scan / assessment-only+redlist / skip. Assessment-only = classify and file Red/Yellow/Green (Reds to red list), NO blocking, NO reporting; follower sweeps still collect first 20 unclassified followers per Red for assessment. Because assessment-only is roughly 1/3 the work of full mode, its total limits are tripled: max_assessed_assessment_only=150 (3x the 50 block cap) total assessed per scan, max_extraction_ahead_assessment_only=150; batch size stays 20 (task reliability). At 150 assessed, purge remainder unmarked and close.",
  "signin_pending_hours": 2,
  "signin_recheck_wait_secs": 60,
  "stale_scan_hours": 6,
@@ -19,5 +19,7 @@
   5
  ],
  "group1_sweep_cap": 25,
- "group2_nosweep_cap": 25
+ "group2_nosweep_cap": 25,
+ "max_assessed_assessment_only": 150,
+ "max_extraction_ahead_assessment_only": 150
 }
