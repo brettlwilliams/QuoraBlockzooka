@@ -50,14 +50,20 @@ as a standalone `.js` file under `blockzooka/` in the source repo.
    classified. Green Spaces are never swept. Green profiles are never
    re-checked.
 3. **Assess only unclassified profiles** with the canonical Red evaluation
-   procedure in `quora_watch.md`: identity check → content-volume triage →
-   content review → edit-log review (only when the verdict is still open;
-   FIRST for thin profiles) → Spaces check. Act as soon as a high-confidence
-   verdict is determined; steps that can no longer change the outcome are
-   skipped.
-4. **Red (high confidence)** → collect the first unclassified follower URLs
-   → block (verified on the page) → report to Quora only if the verdict was
-   spam or sexual-abuse-material, current run only.
+   procedure in `quora_watch.md`, **log-first**: jump directly to the edit
+   log to evaluate Red / Yellow / Green; identity, content, and Spaces
+   checks are the fallback only when the log is inconclusive, empty, or
+   unavailable. Instant header verdicts apply on the way in: ban = Red,
+   owner-follows = Green, BLOCKED badge on an unclassified profile = Red
+   (pre-existing, left untouched), celebrity name/photo identity = Red.
+   Act as soon as a high-confidence verdict is determined; steps that can
+   no longer change the outcome are skipped.
+4. **Red (high confidence)** → collect the first 20 unclassified follower
+   URLs (before blocking; snowball outwards from there) → block (verified
+   on the page) → report to Quora only if the verdict was spam or
+   sexual-abuse-material, current run only. In assessment-only mode
+   (150 assessed, no blocking or reporting) Reds are red-listed and their
+   first 20 unclassified followers still collected for assessment.
 5. **Yellow** → watch list. **Green** → known-good list, never re-checked.
 6. **Follower sweeps** — each confirmed Red triggers a sweep of its first
    unclassified followers (list-checked first, assessed individually,
