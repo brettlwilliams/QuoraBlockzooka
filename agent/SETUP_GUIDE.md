@@ -94,7 +94,7 @@ as a standalone `.js` file under `blockzooka/` in the source repo.
 - **Never run two browser automation sessions against Quora concurrently** —
   they share one browser profile and corrupt each other's session state.
 
-## Defined guy types (12)
+## Defined guy types (13)
 
 Each is a standing Red trigger — a profile matching most of a type's traits
 is an immediate Red. Full definitions with all signals: `agent/quora_guys.md`.
@@ -111,6 +111,7 @@ is an immediate Red. Full definitions with all signals: `agent/quora_guys.md`.
 - **Slogan-bait** (partisan-slogan bait guy type): a sockpuppet-troll profile matching most of these: (1) the display name IS an ideological slogan or tribal brand rather than a person's name…
 - **Strong Prisoner** (prison-restraint hypothetical guy type): a sockpuppet-troll profile matching most of these: (1) thin, pseudonymous identity — default letter/silhouette avatar, no bio, no employment/education/location credentials, brand-new account…
 - **Prison privatization** (jurisdiction-swap bait guy type): a sockpuppet-troll profile matching most of these: (1) thin, slapped-together identity — default avatar, no bio, no credentials, no education/location, brand-new account…
+- **Incel** (sexlessness-grievance guy type): a profile whose output is dominated by repeated first-person grievance questions about involuntary celibacy, dating failure, and withheld manhood…
 
 ## Rules-file map (`agent/quora_watch.md`)
 
