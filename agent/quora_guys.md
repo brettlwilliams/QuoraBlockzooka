@@ -15,8 +15,9 @@ Set types of fake troll accounts ("guys"). See the Glossary in `quora_watch.md` 
   - Its bio and credentials do not agree with each other.
   - Its identity looks thin and hastily put together.
   - Nearly all of its content is absurd shock humour.
-  - Examples include set-pattern absurd hypothetical questions, gross-out jokes, repeated joke-character series, and punchline one-liner answers.
-  - Or its content includes unclear questions full of fake-intellectual jargon, and it fires such questions at machine speed (the owner added this last form on).
+  - It posts many absurd hypothetical questions, or many questions full of obscure jargon, very quickly one after another.
+  - You can identify this rapid posting from the timestamps in its edit log (`/log`).
+  - Other examples include gross-out jokes, repeated joke-character series, and punchline one-liner answers.
   - It gives zero useful information.
   - It acts in bursts: it stays inactive for long periods, then does several actions minutes apart.
   - It sometimes deletes its own items.
